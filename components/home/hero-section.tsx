@@ -1,3 +1,4 @@
+import { AvisoPresentacion } from "./presentacion"
 import Link from "next/link"
 import { Search, Users } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
@@ -16,16 +17,18 @@ export function HeroSection() {
         <BinaryParticleBackground />
       </div>
 
-      <div data-binary-slot="heading" className={styles.binaryHeading} aria-hidden="true" />
+      <div data-binary-slot="heading" className={`relative ${styles.binaryHeading}`}>
+        <AvisoPresentacion />
+      </div>
 
       <div data-binary-content className="relative z-10 flex w-full max-w-4xl flex-col items-center">
         <p className={`${styles.headingEnter} text-sm font-semibold uppercase tracking-[0.18em] text-[var(--brand-gold)] sm:text-base`}>
           Jornada electoral
         </p>
         <h1 className={`${styles.headingEnter} mt-3 font-heading text-4xl font-bold leading-tight tracking-tight text-[var(--brand-ink)] text-balance sm:text-6xl lg:text-7xl`}>
-          Padrón electoral
+          Tu mesa de votación
         </h1>
-        <p className="mt-4 max-w-md text-brand-muted-fg">Encuentra tu mesa de votación y consulta quiénes la integran.</p>
+        <p className="mt-4 max-w-md text-brand-muted-fg">Consulta dónde te toca votar y quiénes integran tu mesa.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href="/padron" className={buttonVariants({ size: "lg" })}><Search /> Consultar mi mesa</Link>
           <Link href="/padron#miembros" className={buttonVariants({ variant: "outline", size: "lg" })}><Users /> Miembros de mesa</Link>

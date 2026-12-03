@@ -1,5 +1,6 @@
 "use client"
 
+import { CuentaRegresiva } from "@/components/home/presentacion"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -49,9 +50,8 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-brand-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80 transition-all">
-        <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-y-2 px-4 py-2 sm:px-6 lg:h-16 lg:flex-nowrap lg:gap-x-3 lg:px-8 lg:py-0">
 
-          {/* LOGO INSTITUCIONAL */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative flex size-10 items-center justify-center transition-transform group-hover:scale-105">
               <Image
@@ -78,6 +78,8 @@ export function Navbar() {
               */}
             </div>
           </Link>
+
+          <CuentaRegresiva />
 
           {/* MENÚ CENTRAL DE ESCRITORIO */}
           <nav className="hidden md:flex items-center">
