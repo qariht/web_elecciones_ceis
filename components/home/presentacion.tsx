@@ -70,7 +70,7 @@ export function CuentaRegresiva() {
 export function AvisoPresentacion() {
   const ahora = useHoraActual()
   const [cerrado, cerrar] = useState(() => {
-    try { return typeof window !== "undefined" && sessionStorage.getItem("ceis-aviso-20261204-0930") === "1" }
+    try { return typeof window !== "undefined" && sessionStorage.getItem("ceis-aviso-20261204-2030") === "1" }
     catch { return false }
   })
   const [cerrando, iniciarCierre] = useState(false)
@@ -84,10 +84,10 @@ export function AvisoPresentacion() {
   >
     <BellRing size={21} aria-hidden="true" />
     <div role="status"><strong>Segunda presentación de propuestas</strong>
-      <p>Viernes 4 de diciembre · 9:30 a. m.</p></div>
+      <p>Viernes 4 de diciembre · 8:30 p. m.</p></div>
     <button type="button" aria-label="Cerrar aviso" disabled={cerrando} onClick={() => {
       iniciarCierre(true)
-      try { sessionStorage.setItem("ceis-aviso-20261204-0930", "1") } catch {}
+      try { sessionStorage.setItem("ceis-aviso-20261204-2030", "1") } catch {}
     }}><X size={18}/></button>
   </aside>
 }

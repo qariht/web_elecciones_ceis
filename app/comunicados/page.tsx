@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { motion, MotionConfig } from "framer-motion"
 import {
   CalendarDays,
@@ -30,9 +31,33 @@ interface Publicacion {
   resumen: string
   archivoUrl?: string
   imagenUrl?: string
+  enlaces?: { href: string; texto: string }[]
 }
 
 const PUBLICACIONES: Publicacion[] = [
+  {
+    id: "segunda-presentacion-propuestas",
+    tipo: "Comunicado",
+    numero: "PRESENTACIÓN DE PROPUESTAS",
+    fecha: "3 de diciembre de 2026",
+    titulo: "Segunda presentación de propuestas",
+    resumen:
+      "El Comité Electoral informa que la segunda presentación de propuestas de las Elecciones CEIS 2027 se realizará el viernes 4 de diciembre de 2026 a las 8:30 p. m. (20:30 h, hora de Perú).",
+  },
+  {
+    id: "padron-y-miembros-de-mesa",
+    tipo: "Comunicado",
+    numero: "PADRÓN Y MIEMBROS DE MESA",
+    fecha: "3 de diciembre de 2026",
+    titulo: "Padrón electoral y miembros de mesa",
+    resumen:
+      "Ya puedes consultar tu mesa de votación, descargar el padrón electoral y revisar quiénes fueron designados como titulares y suplentes de cada mesa.",
+    enlaces: [
+      { href: "/padron", texto: "Consultar mi mesa" },
+      { href: "/padron#miembros", texto: "Ver miembros de mesa" },
+      { href: "/documentos/padron-electoral-publico-ceis-2027.pdf", texto: "Ver padrón electoral (PDF)" },
+    ],
+  },
   {
     id: "publicacion-lista-apta-30-oct",
     tipo: "Comunicado",
@@ -143,6 +168,18 @@ export default function ComunicadosPage() {
                     <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
                       {item.resumen}
                     </p>
+
+                    {item.enlaces && (
+                      <ul className="flex flex-wrap gap-2 border-t border-[var(--border)]/70 pt-3">
+                        {item.enlaces.map(({ href, texto }) => (
+                          <li key={href}>
+                            <Link href={href} className="inline-flex min-h-9 items-center rounded-md border border-[var(--border)] px-3 text-sm font-medium text-[var(--brand-ink)] transition-colors hover:bg-[var(--secondary)]">
+                              {texto}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     {/* Imagen adjunta opcional */}
                     {item.imagenUrl && (
