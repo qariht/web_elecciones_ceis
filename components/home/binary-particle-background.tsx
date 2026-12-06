@@ -40,7 +40,6 @@ export function BinaryParticleBackground() {
     let startedAt: number | null = null
     let lastFrame = -Infinity
     let layoutKey = ""
-    let exclusion = { x: 0, y: 0, width: 0, height: 0 }
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -62,12 +61,6 @@ export function BinaryParticleBackground() {
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-      exclusion = {
-        x: contentRect.left - rect.left - 16,
-        y: contentRect.top - rect.top - 16,
-        width: contentRect.width + 32,
-        height: contentRect.height + 32,
-      }
 
       const source = document.createElement("canvas")
       source.width = width
@@ -137,11 +130,6 @@ export function BinaryParticleBackground() {
 
       context.clearRect(0, 0, width, height)
       context.save()
-      // Keep drifting digits clear of the title, logo and actions too.
-      context.beginPath()
-      context.rect(0, 0, width, height)
-      context.rect(exclusion.x, exclusion.y, exclusion.width, exclusion.height)
-      context.clip("evenodd")
       context.font = `500 ${glyphSize}px ${MONOSPACE}`
       context.textAlign = "center"
       context.textBaseline = "middle"
