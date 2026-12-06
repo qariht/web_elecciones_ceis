@@ -1,22 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { BellRing, X } from "lucide-react"
+import { sufragio } from "@/data/sufragio"
+import { useHoraActual } from "@/lib/use-hora-actual"
 import styles from "./presentacion.module.css"
 
-const finCuentaRegresiva = Date.parse("2026-12-11T09:00:00-05:00")
 const finAviso = Date.parse("2026-12-05T00:00:00-05:00")
-
-function useHoraActual() {
-  const [ahora, setAhora] = useState<number | null>(null)
-  useEffect(() => {
-    const actualizar = () => setAhora(Date.now())
-    actualizar()
-    const intervalo = window.setInterval(actualizar, 1000)
-    return () => window.clearInterval(intervalo)
-  }, [])
-  return ahora
-}
 
 // Cada fila representa cinco píxeles de la cifra.
 const cifras = [
@@ -32,8 +22,15 @@ const trazos = cifras.map(filas => filas.flatMap((bits, y) =>
 
 export function CuentaRegresiva() {
   const ahora = useHoraActual()
-  if (ahora === null || ahora >= finCuentaRegresiva) return null
-  const segundos = Math.ceil((finCuentaRegresiva - ahora) / 1000)
+  if (ahora === null || ahora >= sufragio.cierre) return null
+  if (ahora >= sufragio.inicio) {
+    return (
+      <div className={`${styles.reloj} ${styles.invitacion}`} role="status">
+        ¡Anda a votar!
+      </div>
+    )
+  }
+  const segundos = Math.ceil((sufragio.inicio - ahora) / 1000)
   const unidades = [
     { etiqueta: "Días", valor: Math.floor(segundos / 86400) },
     { etiqueta: "Horas", valor: Math.floor(segundos / 3600) % 24 },
@@ -43,10 +40,10 @@ export function CuentaRegresiva() {
   const restante = unidades.map(({ valor, etiqueta }) => `${valor} ${etiqueta.toLowerCase()}`).join(", ")
 
   return (
-    <div className={styles.reloj} role="timer" aria-label={`Acto de Sufragio, 11 de diciembre a las 9:00 a. m., hora de Perú. Faltan ${restante}.`}>
+    <div className={styles.reloj} role="timer" aria-label={`Acto de Sufragio, 11 de diciembre a las 9:30 a. m., hora de Perú. Faltan ${restante}.`}>
       <div className={styles.encabezadoReloj}>
         <strong>Acto de Sufragio</strong>
-        <span>11 dic. · 9 a. m.</span>
+        <span>{sufragio.fechaYHora}</span>
       </div>
       <div className={styles.unidades}>
         {unidades.map(({ etiqueta, valor }) => {

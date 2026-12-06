@@ -33,6 +33,12 @@
   .unidades { gap: 5px; }
 }
 
+.invitacion {
+  grid-template-columns: 1fr;
+  color: #ead7a7;
+  font: 700 13px/1.2 system-ui;
+}
+
 @keyframes luz { from {background-position: 0 0, 0% 50%;box-shadow: 0 0 5px #c6a24b55} to {background-position: 0 0, 100% 50%;box-shadow: 0 0 8px #628eb377} }
 @keyframes cifras { to {fill: #a8cce6} }
 .aviso { position:absolute; z-index:2; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:max-content; max-width:100%; display:flex; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--brand-border); border-left:4px solid var(--brand-gold); border-radius:10px; background:var(--card); color:var(--brand-ink); text-align:left; box-shadow:0 8px 32px #101f3612; }
