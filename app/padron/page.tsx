@@ -1,6 +1,7 @@
+import Link from "next/link"
 import { FileText, Vote } from "lucide-react"
 import { PageHeader } from "@/components/web/page-header"
-import { electores, miembros, documentoPublico } from "@/data/padron"
+import { electores, miembros, documentoPublico, salonesPorMesa } from "@/data/padron"
 import { consultaDniDisponible } from "@/lib/indice-dni"
 import { Buscador } from "./buscador"
 import styles from "./mesas.module.css"
@@ -15,7 +16,7 @@ const panel = "rounded-xl border border-brand-border bg-card p-5 sm:p-7"
 export default function PadronPage() {
   return <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
     <PageHeader category="Elecciones CEIS 2027" icon={Vote} title="Padrón electoral"
-      description="Consulta dónde votas y si te corresponde integrar una mesa." />
+      description="Consulta tu número de orden, mesa y salón de votación." />
     <section className={panel} aria-labelledby="buscar">
       <h2 id="buscar" className="mb-4 font-heading text-2xl font-bold">Consultar mi mesa</h2>
       {electores.length ? <Buscador permiteDni={consultaDniDisponible()} /> : <p className="text-brand-muted-fg">La consulta se habilitará cuando el comité publique el padrón.</p>}
@@ -25,12 +26,16 @@ export default function PadronPage() {
           <span>Padrón público pendiente de publicación</span>}
       </div>
     </section>
+    <p className="mt-3 text-sm text-brand-muted-fg">
+      ¿Necesitas justificar tu inasistencia?{" "}
+      <Link href="/justificacion" className="font-semibold text-foreground underline underline-offset-4">Consulta el formato de justificación</Link>.
+    </p>
     <section id="miembros" className="mt-10 scroll-mt-24" aria-labelledby="titulo-miembros">
       <h2 id="titulo-miembros" className="mb-4 font-heading text-3xl font-bold">Miembros de mesa</h2>
       <div className="grid gap-4 md:grid-cols-2">{([1, 2] as const).map(mesa => {
         const lista = miembros.filter(m => m.mesa === mesa)
         return <article data-mesa={mesa} className={`${panel} ${styles.mesa}`} key={mesa}>
-          <h3 className="border-b border-brand-border pb-3 font-heading text-xl font-bold">Mesa {mesa}</h3>
+          <h3 className="border-b border-brand-border pb-3 font-heading text-xl font-bold">Mesa {mesa} <span className="ml-2 font-sans text-sm font-medium text-brand-muted-fg">Salón {salonesPorMesa[mesa]}</span></h3>
           {lista.length ? <div className="mt-4 space-y-3">
             {grupos.map(({ titulo, suplentes }) => {
               const integrantes = lista.filter(m => /suplente/i.test(m.cargo) === suplentes)

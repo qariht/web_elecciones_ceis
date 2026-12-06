@@ -1,5 +1,7 @@
 export type Mesa = 1 | 2
 
+export const salonesPorMesa: Record<Mesa, string> = { 1: "H-208", 2: "H-206" }
+
 export interface Elector {
   nombre: string
   codigo: string

@@ -1,6 +1,9 @@
-import { electores, miembros } from "@/data/padron"
+import { electores, miembros, salonesPorMesa } from "@/data/padron"
 import { resolverDni } from "@/lib/indice-dni"
 import { buscarElectores } from "@/lib/padron"
+
+// El padrón público usa una numeración continua en el orden de este listado.
+const ordenPorCodigo = new Map(electores.map(({ codigo }, indice) => [codigo, indice + 1]))
 
 const headers = { "Cache-Control": "no-store" }
 
@@ -14,7 +17,14 @@ export async function POST(request: Request) {
     const filas = buscarElectores(electores, body.consulta, resolverDni(body.consulta))
     const resultados = filas.map(({ nombre, codigo, mesa }) => {
       const miembro = miembros.find(m => m.codigo === codigo)
-      return { nombre, codigo, mesa, designacion: miembro ? { cargo: miembro.cargo, mesa: miembro.mesa } : null }
+      return {
+        nombre,
+        codigo,
+        mesa,
+        orden: ordenPorCodigo.get(codigo),
+        salon: salonesPorMesa[mesa],
+        designacion: miembro ? { cargo: miembro.cargo, mesa: miembro.mesa } : null,
+      }
     })
     return Response.json({ resultados, miembrosPublicados: miembros.length > 0 }, { headers })
   } catch {

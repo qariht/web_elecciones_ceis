@@ -5,7 +5,11 @@ import { Search } from "lucide-react"
 import type { Elector, Mesa } from "@/data/padron"
 import styles from "./mesas.module.css"
 
-type Resultado = Elector & { designacion: { cargo: string, mesa: Mesa } | null }
+type Resultado = Elector & {
+  orden: number
+  salon: string
+  designacion: { cargo: string, mesa: Mesa } | null
+}
 type Respuesta = { resultados: Resultado[], miembrosPublicados: boolean }
 
 export function Buscador({ permiteDni }: { permiteDni: boolean }) {
@@ -55,12 +59,12 @@ export function Buscador({ permiteDni }: { permiteDni: boolean }) {
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div>
               <strong>{r.nombre}</strong>
-              <p className="text-sm">Código {r.codigo}</p>
+              <p className="text-sm">Código {r.codigo} · N.º de orden <strong>{r.orden}</strong></p>
             </div>
             <p className="flex items-center gap-2 text-sm text-brand-muted-fg">
               Vota en
               <strong data-mesa={r.mesa} className={`${styles.mesa} ${styles.insignia} rounded-md px-3 py-1.5 font-bold`}>
-                Mesa {r.mesa}
+                Mesa {r.mesa} · Salón {r.salon}
               </strong>
             </p>
           </div>
