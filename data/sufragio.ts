@@ -10,7 +10,6 @@ export const justificaciones = {
   plazoOrdinario: "martes 8 de diciembre a las 23:59",
   inicioEmergencias: Date.parse("2026-12-11T00:00:00-05:00"),
   plazoEmergencias: "viernes 11 de diciembre antes de las 3:00 p. m.",
-  finVotoAnticipado: Date.parse("2026-12-10T18:00:00-05:00"),
   correo: "ceiscomitelectoral01@gmail.com",
 }
 
