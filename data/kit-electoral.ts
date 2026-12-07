@@ -1,8 +1,13 @@
 import type { DocumentoKit, KitDestacado } from "./types"
 
+export const VERSION_DOCUMENTOS_ELECTORALES = "Versión 3 de diciembre"
+export const PDF_BASES_ELECTORALES = "/docs/bases-elecciones-ceis-2027.pdf"
+export const PDF_CRONOGRAMA_ELECTORAL = "/docs/cronograma-elecciones-ceis-2027.pdf"
+export const IMAGEN_CRONOGRAMA_ELECTORAL = "/documentos/cronograma-electoral-actualizado-03-dic-2026.png"
+
 export const KIT_DESTACADO: KitDestacado = {
   version: "2027.1",
-  actualizacion: "Setiembre 2026",
+  actualizacion: "3 de diciembre de 2026",
   tamano: "1.3 MB",
   archivo: "/docs/kit-electoral-elecciones-ceis-2027.zip",
 }
@@ -14,8 +19,8 @@ export const DOCUMENTOS_KIT: DocumentoKit[] = [
     titulo: "Bases para las Elecciones CEIS 2027–2028",
     descripcion:
       "Bases oficiales que regulan la inscripción de listas, campaña, sufragio y resultados del proceso electoral.",
-    archivo: "/docs/bases-elecciones-ceis-2027.pdf",
-    tamano: "101 KB",
+    archivo: PDF_BASES_ELECTORALES,
+    tamano: "441 KB",
     obligatorio: true,
   },
   {
@@ -23,8 +28,8 @@ export const DOCUMENTOS_KIT: DocumentoKit[] = [
     tipo: "PDF",
     titulo: "Cronograma Oficial de Elecciones CEIS 2027",
     descripcion: "Fechas y actividades oficiales del proceso electoral.",
-    archivo: "/docs/cronograma-elecciones-ceis-2027.pdf",
-    tamano: "604 KB",
+    archivo: PDF_CRONOGRAMA_ELECTORAL,
+    tamano: "359 KB",
     obligatorio: true,
   },
   {

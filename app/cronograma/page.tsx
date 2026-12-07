@@ -25,6 +25,7 @@ import { ETAPAS_ELECTORALES } from "../data/etapas_electorales"
 import { calcularEstado } from "@/lib/formaters"
 import { PageHeader } from "@/components/web/page-header"
 import { GRID_HERO } from "@/data/inscripcion"
+import { IMAGEN_CRONOGRAMA_ELECTORAL, PDF_CRONOGRAMA_ELECTORAL, VERSION_DOCUMENTOS_ELECTORALES } from "@/data/kit-electoral"
 
 export default function CronogramaPage() {
   const fechaActual = useMemo(() => new Date(), [])
@@ -61,18 +62,26 @@ export default function CronogramaPage() {
         <PageHeader
           category="Calendario del Proceso"
           icon={CalendarDays}
-          title="Cronograma Electoral Actualizado (28 oct.)"
+          title="Cronograma Electoral Actualizado"
           description="Fechas, actividades y medios de publicación actualizados por el Comité Electoral para las Elecciones CEIS 2027."
           withBorder
         />
-        <div className="mt-5 mb-8">
+        <p className="mt-4 text-xs text-muted-foreground">{VERSION_DOCUMENTOS_ELECTORALES}</p>
+        <div className="mt-2 mb-8 flex flex-wrap gap-2">
           <a
-            href="/documentos/cronograma-electoral-actualizado-28-oct-2026.png"
+            href={IMAGEN_CRONOGRAMA_ELECTORAL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center rounded-lg border border-[var(--brand-gold)] bg-card px-4 text-sm font-semibold text-[var(--brand-ink)] transition-colors hover:bg-[var(--brand-gold-soft)]"
           >
-            Ver documento oficial del cronograma (28 oct.)
+            Ver cronograma oficial
+          </a>
+          <a
+            href={PDF_CRONOGRAMA_ELECTORAL}
+            download
+            className="inline-flex min-h-10 items-center rounded-lg border border-brand-border bg-card px-4 text-sm font-semibold transition-colors hover:bg-secondary"
+          >
+            Descargar cronograma (PDF)
           </a>
         </div>
 
@@ -225,7 +234,7 @@ export default function CronogramaPage() {
               Fecha del acto de sufragio
             </p>
             <p>
-              El Comité Electoral reevaluará la fecha del acto de sufragio y la comunicará oportunamente por sus canales oficiales.
+              El sufragio se realizará el viernes 11 de diciembre, de 9:30 a. m. a 3:00 p. m., en los salones H-208 y H-206.
             </p>
           </div>
         </div>

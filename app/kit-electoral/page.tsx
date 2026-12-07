@@ -7,10 +7,7 @@ import {
   FolderArchive,
   ShieldCheck,
   FileSpreadsheet,
-  FileCheck,
-  AlertCircleIcon,
   ArrowDownToLine,
-  ExternalLink,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -22,65 +19,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
 import { PageHeader } from "@/components/web/page-header"
-
-interface DocumentoKit {
-  codigo?: string
-  tipo: "PDF" | "DOCX"
-  titulo: string
-  descripcion: string
-  archivo: string
-  tamano: string
-  obligatorio?: boolean
-}
-
-const DOCUMENTOS_KIT: DocumentoKit[] = [
-  {
-    codigo: "BASES",
-    tipo: "PDF",
-    titulo: "Bases para las Elecciones CEIS 2027–2028",
-    descripcion: "Bases oficiales que regulan la inscripción de listas, campaña, sufragio y resultados del proceso electoral.",
-    archivo: "/docs/bases-elecciones-ceis-2027.pdf",
-    tamano: "101 KB",
-    obligatorio: true,
-  },
-  {
-    codigo: "CRONO",
-    tipo: "PDF",
-    titulo: "Cronograma Oficial de Elecciones CEIS 2027",
-    descripcion: "Fechas y actividades oficiales del proceso electoral.",
-    archivo: "/docs/cronograma-elecciones-ceis-2027.pdf",
-    tamano: "604 KB",
-    obligatorio: true,
-  },
-  {
-    codigo: "F-01",
-    tipo: "DOCX",
-    titulo: "Formato de Inscripción de Candidatos",
-    descripcion: "Formato editable para registrar a los integrantes y cargos de la lista postulante.",
-    archivo: "/docs/formato-inscripcion-elecciones-ceis-2027.docx",
-    tamano: "91 KB",
-    obligatorio: true,
-  },
-  {
-    codigo: "F-02",
-    tipo: "DOCX",
-    titulo: "Carta de Compromiso",
-    descripcion: "Formato individual de compromiso para cada integrante de la lista.",
-    archivo: "/docs/carta-compromiso-ceis-2027.docx",
-    tamano: "415 KB",
-    obligatorio: true,
-  },
-  {
-    codigo: "CONTACTO",
-    tipo: "PDF",
-    titulo: "Directorio de Contacto Electoral",
-    descripcion: "Canales de contacto oficiales para consultas sobre el proceso electoral.",
-    archivo: "/docs/directorio-contacto-elecciones-ceis-2027.pdf",
-    tamano: "87 KB",
-  },
-]
+import { DOCUMENTOS_KIT, KIT_DESTACADO, VERSION_DOCUMENTOS_ELECTORALES } from "@/data/kit-electoral"
 
 export default function KitElectoralPage() {
   return (
@@ -134,11 +74,11 @@ export default function KitElectoralPage() {
 
             <CardContent className="p-6 sm:p-7 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 mt-2">
               <div className="flex items-center gap-3 text-xs text-white/60 font-mono">
-                <span>Versión 2027.1</span>
+                <span>Versión {KIT_DESTACADO.version}</span>
                 <span>•</span>
-                <span>Actualizado Setiembre 2026</span>
+                <span>Actualizado el {KIT_DESTACADO.actualizacion}</span>
                 <span>•</span>
-                <span>1.3 MB</span>
+                <span>{KIT_DESTACADO.tamano}</span>
               </div>
 
               <Button
@@ -146,7 +86,7 @@ export default function KitElectoralPage() {
                 className="h-11 bg-[var(--brand-gold)] text-[var(--brand-navy)] hover:bg-[var(--brand-gold)]/90 font-semibold shadow-sm transition-transform active:scale-[0.98]"
               >
                 <a
-                  href="/docs/kit-electoral-elecciones-ceis-2027.zip"
+                  href={KIT_DESTACADO.archivo}
                   download
                   className="flex items-center justify-center gap-2"
                 >
@@ -213,6 +153,9 @@ export default function KitElectoralPage() {
 
                         <h3 className="text-sm sm:text-base font-semibold text-[var(--brand-ink)] leading-snug">
                           {doc.titulo}
+                          {(doc.codigo === "BASES" || doc.codigo === "CRONO") && (
+                            <span className="ml-2 inline-block text-xs font-normal text-muted-foreground">{VERSION_DOCUMENTOS_ELECTORALES}</span>
+                          )}
                         </h3>
 
                         <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">

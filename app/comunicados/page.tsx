@@ -21,6 +21,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { PageHeader } from "@/components/web/page-header"
+import { PDF_BASES_ELECTORALES, PDF_CRONOGRAMA_ELECTORAL, VERSION_DOCUMENTOS_ELECTORALES } from "@/data/kit-electoral"
 
 interface Publicacion {
   id: string
@@ -29,12 +30,27 @@ interface Publicacion {
   fecha: string
   titulo: string
   resumen: string
+  version?: string
   archivoUrl?: string
   imagenUrl?: string
   enlaces?: { href: string; texto: string }[]
 }
 
 const PUBLICACIONES: Publicacion[] = [
+  {
+    id: "bases-cronograma-3-dic",
+    tipo: "Comunicado",
+    numero: "DOCUMENTOS ELECTORALES",
+    fecha: "7 de diciembre de 2026",
+    titulo: "Actualización del cronograma y las bases electorales",
+    version: VERSION_DOCUMENTOS_ELECTORALES,
+    resumen:
+      "El Comité Electoral pone a disposición el cronograma y las bases actualizados de las Elecciones CEIS 2027.",
+    enlaces: [
+      { href: PDF_CRONOGRAMA_ELECTORAL, texto: "Ver cronograma (PDF)" },
+      { href: PDF_BASES_ELECTORALES, texto: "Ver bases electorales (PDF)" },
+    ],
+  },
   {
     id: "segunda-presentacion-propuestas",
     tipo: "Comunicado",
@@ -160,6 +176,7 @@ export default function ComunicadosPage() {
                     {/* Título de la publicación */}
                     <CardTitle className="text-lg sm:text-xl font-semibold text-[var(--brand-ink)] leading-snug tracking-tight">
                       {item.titulo}
+                      {item.version && <span className="ml-2 inline-block text-xs font-normal text-muted-foreground">({item.version})</span>}
                     </CardTitle>
                   </CardHeader>
 
