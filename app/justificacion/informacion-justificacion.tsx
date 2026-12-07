@@ -25,7 +25,7 @@ export function InformacionJustificacion() {
             {plazo === "ordinario" ? (
               <>
                 <p>
-                  Las bases admiten enfermedad, accidente o descanso médico, calamidad de un familiar directo, representación oficial que coincida con la votación o fuerza mayor que te impida sufragar.
+                  Las bases admiten enfermedad, <strong className="text-foreground">accidente o descanso médico</strong>, <strong className="text-foreground">calamidad de un familiar directo</strong>, <strong className="text-foreground">representación oficial</strong> que coincida con la votación o <strong className="text-foreground">fuerza mayor</strong> que te impida sufragar.
                 </p>
                 <p>
                   Envía tu solicitud hasta el <strong className="text-foreground">{justificaciones.plazoOrdinario}</strong> (hora de Perú). Los correos que lleguen después de las <strong className="text-foreground">23:59</strong> quedan fuera de plazo.
@@ -33,7 +33,7 @@ export function InformacionJustificacion() {
               </>
             ) : (
               <p>
-                Si hoy tienes una emergencia médica, un accidente u otro hecho imprevisible que te impide votar, tú o tu representante deben avisar al Comité Electoral y enviar la solicitud el <strong className="text-foreground">{justificaciones.plazoEmergencias}</strong> (hora de Perú).
+                Si hoy tienes una <strong className="text-foreground">emergencia médica, un accidente u otro hecho imprevisible</strong> que te impide votar, tú o tu representante deben avisar al Comité Electoral y enviar la solicitud el <strong className="text-foreground">{justificaciones.plazoEmergencias}</strong> (hora de Perú).
               </p>
             )}
             <p>
