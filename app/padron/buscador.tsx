@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Search } from "lucide-react"
 import type { Elector, Mesa } from "@/data/padron"
+import busqueda from "./buscador.module.css"
 import styles from "./mesas.module.css"
 
 type Resultado = Elector & {
@@ -41,11 +42,12 @@ export function Buscador({ permiteDni }: { permiteDni: boolean }) {
   return (
     <div className="space-y-3">
       <label htmlFor="consulta" className="block text-sm font-semibold">{permiteDni ? "Nombres, apellidos, código o DNI" : "Nombres, apellidos o código"}</label>
-      <div className="relative">
-        <Search aria-hidden className="absolute left-3 top-3.5 size-4 text-brand-muted-fg" />
+      <div className={`relative ${busqueda.campo}`}>
+        <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-brand-gold" />
         <input id="consulta" type="search" maxLength={100} autoComplete="off" value={consulta}
-          aria-describedby="ayuda-consulta" placeholder="Escribe tus datos"
-          className="h-11 w-full rounded-lg border border-brand-border bg-background pl-10 pr-3 focus-visible:outline-primary"
+          aria-describedby="ayuda-consulta"
+          placeholder={permiteDni ? "Escribe tu DNI, código o nombre" : "Escribe tu código o nombre"}
+          className={`block h-14 w-full rounded-[inherit] pl-11 pr-3 text-base focus:outline-none ${busqueda.entrada}`}
           onChange={e => { cambiar(e.target.value); mostrar(null); informar(false) }} />
       </div>
       <p id="ayuda-consulta" className="text-sm text-brand-muted-fg">Escribe al menos dos caracteres.{permiteDni && " Para buscar por DNI, ingresa sus ocho dígitos."}</p>
